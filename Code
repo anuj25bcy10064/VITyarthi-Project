@@ -1,0 +1,117 @@
+
+
+my_transactions = []    
+next_id = 1              
+
+
+def add_new_transaction():   
+    global next_id
+
+    
+    dt = input("Enter date (DD-MM-YYYY): ")  
+    what = input("Enter description: ")
+    cat = input("Enter category: ")  
+    kind = input("Type (Income/Expense): ")
+   
+    amt = float(input("Enter amount: "))
+
+    
+    entry = {
+        "id": next_id,
+        "date": dt,
+        "description": what,
+        "category": cat,
+        "type": kind,
+        "amount": amt
+    }
+
+    my_transactions.append(entry)
+    
+    next_id += 1
+
+    print("Cool, added that transaction.\n")
+
+
+def list_transactions():   
+    if len(my_transactions) == 0:
+        print("No transactions available right now.\n")
+        return
+
+    print("\n--- All Transactions ---")
+    
+    for tx in my_transactions:
+        print(f"ID: {tx['id']}, {tx['date']} | {tx['type']} - {tx['description']} | "
+              f"Category: {tx['category']} | Amount: {tx['amount']}")
+    print()
+
+
+def edit_transaction():   
+    try:
+        tx_id = int(input("Enter the ID of the transaction to tweak: "))
+    except ValueError:
+        print("That wasn’t even a number... try again.\n")
+        return
+
+    
+    found_it = False
+    for item in my_transactions:
+        if item["id"] == tx_id:
+            
+            item["date"] = input("Updated date: ")
+            item["description"] = input("Updated description: ")
+            item["category"] = input("Updated category: ")
+            item["type"] = input("Updated type (Income/Expense): ")
+
+            
+            item["amount"] = float(input("Updated amount: "))
+
+            print("Alright, that one should be updated.\n")
+            found_it = True
+            break
+
+    if not found_it:
+        print("Hmm... couldn't find that one.\n")
+
+
+def remove_transaction():   
+    try:
+        tid = int(input("Enter transaction ID to delete: "))
+    except ValueError:
+        print("Invalid number.\n")
+        return
+
+    
+    for tx in my_transactions:
+        if tx["id"] == tid:
+            my_transactions.remove(tx)
+            print("Poof—transaction gone.\n")
+            return
+
+    print("No transaction matched that ID.\n")
+
+
+
+while True:
+    print("===== Personal Finance Tracker (CRUD-ish) =====")
+    print("1. Add Transaction")
+    print("2. View All")
+    print("3. Edit Transaction")
+    print("4. Remove Transaction")
+    print("5. Quit")
+
+    choice = input("Your pick: ")
+
+   
+    if choice == "1":
+        add_new_transaction()
+    elif choice == "2":
+        list_transactions()
+    elif choice == "3":
+        edit_transaction()
+    elif choice == "4":
+        remove_transaction()
+    elif choice == "5":
+        print("Alright, exiting. Remember to track your expenses!")
+        break
+    else:
+        print("Not a valid option — try again.\n")
